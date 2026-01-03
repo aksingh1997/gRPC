@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+option java_multiple_files=true;
+option java_outer_classname="UserProfileProto";
+option java_package="com.abhi";
+
+package com.abhi;
+
+service UserProfileService { // This is equivalent to Java interface. The interface will contain following method, which we can override
+  rpc getUserProfile(UserId) returns(UserProfile); // getUserProfile -> methodName to be overridden, it can't be empty. In case of void input, we need to create empty message
+}
+
+message UserId {
+  int32 id=1;
+}
+
+message UserProfile { // message is equivalent to a Java class, this class gets generated on mvn clean install
+  int32 userId=1;
+  string name=2;
+  repeated MobilePhone mobilePhones=3; // this is equivalent to List<MobilePhones>
+}
+
+message MobilePhone {
+  string mobileBrand=1;
+}
